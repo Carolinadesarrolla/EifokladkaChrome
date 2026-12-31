@@ -1,0 +1,6 @@
+{
+  "name": "Eifokladka",
+  "description": "Extensión de nueva pestaña para Firefox con fondos fotográficos, diseño libre o en rejilla, soporte multilingüe (ES/RU/PL/DE/PT) y 5 widgets nativos de precisión.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

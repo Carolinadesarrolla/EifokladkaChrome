@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Eifokladka",
+    "description": "Veröffentlichter Erweiterungsname für Firefox und addons.mozilla.org."
+  },
+  "extDescription": {
+    "message": "Anpassbarer, datenschutzfreundlicher neuer Tab für Firefox mit integrierten Hintergrundbildern, freiem Raster, 6 Sprachen und Live-Widgets.",
+    "description": "Kurzbeschreibung der Erweiterung."
+  }
+}

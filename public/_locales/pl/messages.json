@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Eifokladka",
+    "description": "Zlatynizowana nazwa rozszerzenia w Firefox i addons.mozilla.org."
+  },
+  "extDescription": {
+    "message": "Konfigurowalna i prywatna nowa karta dla Firefoksa z wbudowanymi tapetami, swobodną siatką, 6 językami i widżetami na żywo.",
+    "description": "Krótki opis rozszerzenia."
+  }
+}

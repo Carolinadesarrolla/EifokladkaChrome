@@ -1,0 +1,807 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Offline-safe numeric subset of Kalam strictly mapped to 0-9, comma, dot, percent, and colon.
+ * Covers all font weights (100-900) and styles (normal & italic) so medium/semibold/bold UI
+ * elements never fall back to another font.
+ */
+@font-face {
+  font-family: 'KalamDigits';
+  font-style: normal;
+  font-weight: 100 350;
+  font-display: swap;
+  src: url('@fontsource/kalam/files/kalam-latin-300-normal.woff2') format('woff2');
+  unicode-range: U+0030-0039, U+002C, U+002E, U+0025, U+003A;
+}
+
+@font-face {
+  font-family: 'KalamDigits';
+  font-style: italic;
+  font-weight: 100 350;
+  font-display: swap;
+  src: url('@fontsource/kalam/files/kalam-latin-300-normal.woff2') format('woff2');
+  unicode-range: U+0030-0039, U+002C, U+002E, U+0025, U+003A;
+}
+
+@font-face {
+  font-family: 'KalamDigits';
+  font-style: normal;
+  font-weight: 351 549;
+  font-display: swap;
+  src: url('@fontsource/kalam/files/kalam-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0030-0039, U+002C, U+002E, U+0025, U+003A;
+}
+
+@font-face {
+  font-family: 'KalamDigits';
+  font-style: italic;
+  font-weight: 351 549;
+  font-display: swap;
+  src: url('@fontsource/kalam/files/kalam-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0030-0039, U+002C, U+002E, U+0025, U+003A;
+}
+
+@font-face {
+  font-family: 'KalamDigits';
+  font-style: normal;
+  font-weight: 550 900;
+  font-display: swap;
+  src: url('@fontsource/kalam/files/kalam-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0030-0039, U+002C, U+002E, U+0025, U+003A;
+}
+
+@font-face {
+  font-family: 'KalamDigits';
+  font-style: italic;
+  font-weight: 550 900;
+  font-display: swap;
+  src: url('@fontsource/kalam/files/kalam-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0030-0039, U+002C, U+002E, U+0025, U+003A;
+}
+
+/*
+ * Offline-safe Cyrillic + Cyrillic-Ext subset of Comfortaa covering ALL weights (100-900)
+ * and BOTH normal & italic styles so 100% of Cyrillic text renders in Comfortaa in the default mix:
+ * - Kalam for numbers & selected symbols (0-9 , . % :)
+ * - Comfortaa for all Cyrillic script (standard + extended)
+ * - Montserrat Alternates for everything else
+ */
+@font-face {
+  font-family: 'ComfortaaCyrillic';
+  font-style: normal;
+  font-weight: 100 349;
+  font-display: swap;
+  src: url('@fontsource/comfortaa/files/comfortaa-cyrillic-300-normal.woff2') format('woff2');
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'ComfortaaCyrillic';
+  font-style: italic;
+  font-weight: 100 349;
+  font-display: swap;
+  src: url('@fontsource/comfortaa/files/comfortaa-cyrillic-300-normal.woff2') format('woff2');
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'ComfortaaCyrillic';
+  font-style: normal;
+  font-weight: 100 349;
+  font-display: swap;
+  src: url('@fontsource/comfortaa/files/comfortaa-cyrillic-ext-300-normal.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8F, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'ComfortaaCyrillic';
+  font-style: italic;
+  font-weight: 100 349;
+  font-display: swap;
+  src: url('@fontsource/comfortaa/files/comfortaa-cyrillic-ext-300-normal.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8F, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: 'ComfortaaCyrillic';
+  font-style: normal;
+  font-weight: 350 449;
+  font-display: swap;
+  src: url('@fontsource/comfortaa/files/comfortaa-cyrillic-400-normal.woff2') format('woff2');
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'ComfortaaCyrillic';
+  font-style: italic;
+  font-weight: 350 449;
+  font-display: swap;
+  src: url('@fontsource/comfortaa/files/comfortaa-cyrillic-400-normal.woff2') format('woff2');
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'ComfortaaCyrillic';
+  font-style: normal;
+  font-weight: 350 449;
+  font-display: swap;
+  src: url('@fontsource/comfortaa/files/comfortaa-cyrillic-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8F, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'ComfortaaCyrillic';
+  font-style: italic;
+  font-weight: 350 449;
+  font-display: swap;
+  src: url('@fontsource/comfortaa/files/comfortaa-cyrillic-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8F, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: 'ComfortaaCyrillic';
+  font-style: normal;
+  font-weight: 450 549;
+  font-display: swap;
+  src: url('@fontsource/comfortaa/files/comfortaa-cyrillic-500-normal.woff2') format('woff2');
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'ComfortaaCyrillic';
+  font-style: italic;
+  font-weight: 450 549;
+  font-display: swap;
+  src: url('@fontsource/comfortaa/files/comfortaa-cyrillic-500-normal.woff2') format('woff2');
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'ComfortaaCyrillic';
+  font-style: normal;
+  font-weight: 450 549;
+  font-display: swap;
+  src: url('@fontsource/comfortaa/files/comfortaa-cyrillic-ext-500-normal.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8F, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'ComfortaaCyrillic';
+  font-style: italic;
+  font-weight: 450 549;
+  font-display: swap;
+  src: url('@fontsource/comfortaa/files/comfortaa-cyrillic-ext-500-normal.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8F, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: 'ComfortaaCyrillic';
+  font-style: normal;
+  font-weight: 550 649;
+  font-display: swap;
+  src: url('@fontsource/comfortaa/files/comfortaa-cyrillic-600-normal.woff2') format('woff2');
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'ComfortaaCyrillic';
+  font-style: italic;
+  font-weight: 550 649;
+  font-display: swap;
+  src: url('@fontsource/comfortaa/files/comfortaa-cyrillic-600-normal.woff2') format('woff2');
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'ComfortaaCyrillic';
+  font-style: normal;
+  font-weight: 550 649;
+  font-display: swap;
+  src: url('@fontsource/comfortaa/files/comfortaa-cyrillic-ext-600-normal.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8F, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'ComfortaaCyrillic';
+  font-style: italic;
+  font-weight: 550 649;
+  font-display: swap;
+  src: url('@fontsource/comfortaa/files/comfortaa-cyrillic-ext-600-normal.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8F, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: 'ComfortaaCyrillic';
+  font-style: normal;
+  font-weight: 650 900;
+  font-display: swap;
+  src: url('@fontsource/comfortaa/files/comfortaa-cyrillic-700-normal.woff2') format('woff2');
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'ComfortaaCyrillic';
+  font-style: italic;
+  font-weight: 650 900;
+  font-display: swap;
+  src: url('@fontsource/comfortaa/files/comfortaa-cyrillic-700-normal.woff2') format('woff2');
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'ComfortaaCyrillic';
+  font-style: normal;
+  font-weight: 650 900;
+  font-display: swap;
+  src: url('@fontsource/comfortaa/files/comfortaa-cyrillic-ext-700-normal.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8F, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'ComfortaaCyrillic';
+  font-style: italic;
+  font-weight: 650 900;
+  font-display: swap;
+  src: url('@fontsource/comfortaa/files/comfortaa-cyrillic-ext-700-normal.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8F, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+:root {
+  --font-default: 'KalamDigits', 'ComfortaaCyrillic', 'Montserrat Alternates', sans-serif;
+  --font-widget: var(--font-default);
+  --font-ui: var(--font-default);
+  --font-serif-display: 'KalamDigits', 'ComfortaaCyrillic', 'Playfair Display', Georgia, serif;
+  --euforia-blue: #5BCEFA;
+  --euforia-pink: #F5A9B8;
+  --heartbeat-red: #ff6464;
+
+  /* Default (Dark) Material 3 Tonal Palette for Settings & Onboarding */
+  --ui-shell: #191c22;
+  --ui-rail: #111318;
+  --ui-card: #22252e;
+  --ui-card-inner: #191c22;
+  --ui-input: #111318;
+  --ui-elevated: #282c37;
+  --ui-hover: rgba(255, 255, 255, 0.08);
+  --ui-text: #e3e5ec;
+  --ui-text-strong: #f5f7fb;
+  --ui-text-muted: #a6aab8;
+  --ui-text-subtle: #868b99;
+  --ui-border: rgba(255, 255, 255, 0.10);
+  --ui-border-subtle: rgba(255, 255, 255, 0.06);
+  --ui-primary: #D58A78;
+  --ui-on-primary: #24100C;
+  --ui-primary-container: #4A2B25;
+  --ui-on-primary-container: #F5D2C9;
+  --ui-secondary: #438F91;
+  --ui-on-secondary: #081F20;
+  --ui-secondary-container: #1D3F41;
+  --ui-on-secondary-container: #BBE4E5;
+  --ui-track: #33353c;
+  --ui-scroll-thumb: rgba(255, 255, 255, 0.16);
+  --ui-scroll-thumb-hover: rgba(255, 255, 255, 0.28);
+  --ui-danger-bg: rgba(239, 68, 68, 0.14);
+  --ui-danger-border: rgba(248, 113, 113, 0.28);
+  --ui-danger-text: #fecaca;
+  --ui-warn-bg: rgba(245, 158, 11, 0.14);
+  --ui-warn-border: rgba(251, 191, 36, 0.28);
+  --ui-warn-text: #fef3c7;
+  --ui-backdrop: rgba(0, 0, 0, 0.56);
+  --ui-shadow: 0 28px 80px rgba(0, 0, 0, 0.68);
+  color-scheme: dark;
+}
+
+.eifokladka-ui-dark {
+  --ui-shell: #191c22;
+  --ui-rail: #111318;
+  --ui-card: #22252e;
+  --ui-card-inner: #191c22;
+  --ui-input: #111318;
+  --ui-elevated: #282c37;
+  --ui-hover: rgba(255, 255, 255, 0.08);
+  --ui-text: #e3e5ec;
+  --ui-text-strong: #f5f7fb;
+  --ui-text-muted: #a6aab8;
+  --ui-text-subtle: #868b99;
+  --ui-border: rgba(255, 255, 255, 0.10);
+  --ui-border-subtle: rgba(255, 255, 255, 0.06);
+  --ui-primary: #D58A78;
+  --ui-on-primary: #24100C;
+  --ui-primary-container: #4A2B25;
+  --ui-on-primary-container: #F5D2C9;
+  --ui-secondary: #438F91;
+  --ui-on-secondary: #081F20;
+  --ui-secondary-container: #1D3F41;
+  --ui-on-secondary-container: #BBE4E5;
+  --ui-track: #33353c;
+  --ui-scroll-thumb: rgba(255, 255, 255, 0.16);
+  --ui-scroll-thumb-hover: rgba(255, 255, 255, 0.28);
+  --ui-danger-bg: rgba(239, 68, 68, 0.14);
+  --ui-danger-border: rgba(248, 113, 113, 0.28);
+  --ui-danger-text: #fecaca;
+  --ui-warn-bg: rgba(245, 158, 11, 0.14);
+  --ui-warn-border: rgba(251, 191, 36, 0.28);
+  --ui-warn-text: #fef3c7;
+  --ui-backdrop: rgba(0, 0, 0, 0.56);
+  --ui-shadow: 0 28px 80px rgba(0, 0, 0, 0.68);
+  color-scheme: dark;
+}
+
+.eifokladka-ui-light {
+  --ui-shell: #F6F7FA;
+  --ui-rail: #ECEEF4;
+  --ui-card: #FFFFFF;
+  --ui-card-inner: #F2F4F8;
+  --ui-input: #FFFFFF;
+  --ui-elevated: #E5E9F2;
+  --ui-hover: rgba(17, 24, 39, 0.06);
+  --ui-text: #1B1F29;
+  --ui-text-strong: #0F1219;
+  --ui-text-muted: #505769;
+  --ui-text-subtle: #697084;
+  --ui-border: rgba(17, 24, 39, 0.12);
+  --ui-border-subtle: rgba(17, 24, 39, 0.07);
+  --ui-primary: #B85F4B;
+  --ui-on-primary: #FFFFFF;
+  --ui-primary-container: #F7DFD8;
+  --ui-on-primary-container: #5C261B;
+  --ui-secondary: #2B7577;
+  --ui-on-secondary: #FFFFFF;
+  --ui-secondary-container: #D6EFEF;
+  --ui-on-secondary-container: #114042;
+  --ui-track: #D5D9E4;
+  --ui-scroll-thumb: rgba(17, 24, 39, 0.18);
+  --ui-scroll-thumb-hover: rgba(17, 24, 39, 0.32);
+  --ui-danger-bg: rgba(220, 38, 38, 0.09);
+  --ui-danger-border: rgba(220, 38, 38, 0.24);
+  --ui-danger-text: #991B1B;
+  --ui-warn-bg: rgba(217, 119, 6, 0.10);
+  --ui-warn-border: rgba(217, 119, 6, 0.28);
+  --ui-warn-text: #78350F;
+  --ui-backdrop: rgba(15, 23, 42, 0.38);
+  --ui-shadow: 0 24px 64px rgba(15, 23, 42, 0.18);
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-ui);
+}
+
+.font-widget {
+  font-family: inherit;
+}
+
+.font-euforia-title {
+  font-family: var(--font-serif-display);
+}
+
+/* Shared Rolling Odometer Wheel */
+.odometer-slot {
+  display: inline-block;
+  height: 1.45em;
+  width: 0.64em;
+  overflow: hidden;
+  position: relative;
+  vertical-align: bottom;
+  contain: layout style paint;
+}
+
+.odometer-track {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  will-change: transform;
+}
+
+.odometer-track > span {
+  display: block;
+  height: 1.45em;
+  line-height: 1.45em;
+  text-align: center;
+}
+
+.odometer-char {
+  display: inline-block;
+  height: 1.45em;
+  line-height: 1.45em;
+  width: 0.32em;
+  text-align: center;
+  vertical-align: bottom;
+}
+
+/* Shared Anti-Jitter Fixed-Width Numeric Slots */
+.stable-num {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.stable-digit {
+  display: inline-block;
+  width: 0.58em;
+  text-align: center;
+}
+
+.stable-sep {
+  display: inline-block;
+  width: 0.27em;
+  text-align: center;
+}
+
+/* Double-beat lub-dub heartbeat animation (GPU-only transform, zero paint thrashing) */
+@keyframes widget-heartbeat {
+  0% {
+    transform: scale3d(1, 1, 1);
+  }
+  14% {
+    transform: scale3d(1.07, 1.07, 1);
+  }
+  28% {
+    transform: scale3d(1.02, 1.02, 1);
+  }
+  42% {
+    transform: scale3d(var(--pulse-peak, 1.12), var(--pulse-peak, 1.12), 1);
+  }
+  70% {
+    transform: scale3d(1, 1, 1);
+  }
+  100% {
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.widget-pulse {
+  animation: widget-heartbeat 0.5s ease-out forwards;
+}
+
+/* Material 3 Expressive Range Slider */
+input[type='range'].m3-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ui-track);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].m3-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--ui-primary);
+  border: 3px solid var(--ui-card);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type='range'].m3-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 6px rgba(213, 138, 120, 0.22);
+}
+
+input[type='range'].m3-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--ui-primary);
+  border: 3px solid var(--ui-card);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Subtle scrollbar for settings modal */
+.eifokladka-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.eifokladka-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.eifokladka-scroll::-webkit-scrollbar-thumb {
+  background: var(--ui-scroll-thumb);
+  border-radius: 999px;
+}
+
+.eifokladka-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--ui-scroll-thumb-hover);
+}
+
+/* Wallpaper transition keyframes (GPU-composited transform, clip-path & opacity) */
+@keyframes wp-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Zoom: zoom-in grows from 0.84 -> 1.03 while outgoing pushes outward; zoom-out pulls back from 1.24 -> 1.03 */
+@keyframes wp-zoom-in {
+  from { opacity: 0; transform: scale3d(0.84, 0.84, 1); }
+  to { opacity: 1; transform: scale3d(1.03, 1.03, 1); }
+}
+@keyframes wp-zoom-in-prev {
+  from { opacity: 1; transform: scale3d(1.03, 1.03, 1); }
+  to { opacity: 0.25; transform: scale3d(1.16, 1.16, 1); }
+}
+@keyframes wp-zoom-out {
+  from { opacity: 0; transform: scale3d(1.24, 1.24, 1); }
+  to { opacity: 1; transform: scale3d(1.03, 1.03, 1); }
+}
+@keyframes wp-zoom-out-prev {
+  from { opacity: 1; transform: scale3d(1.03, 1.03, 1); }
+  to { opacity: 0.25; transform: scale3d(0.9, 0.9, 1); }
+}
+
+/* Slide: true full-frame push slide matching exact semantic direction */
+@keyframes wp-slide-left {
+  from { transform: translate3d(100%, 0, 0) scale3d(1.03, 1.03, 1); }
+  to { transform: translate3d(0%, 0, 0) scale3d(1.03, 1.03, 1); }
+}
+@keyframes wp-slide-left-prev {
+  from { transform: translate3d(0%, 0, 0) scale3d(1.03, 1.03, 1); opacity: 1; }
+  to { transform: translate3d(-32%, 0, 0) scale3d(1.03, 1.03, 1); opacity: 0.35; }
+}
+@keyframes wp-slide-right {
+  from { transform: translate3d(-100%, 0, 0) scale3d(1.03, 1.03, 1); }
+  to { transform: translate3d(0%, 0, 0) scale3d(1.03, 1.03, 1); }
+}
+@keyframes wp-slide-right-prev {
+  from { transform: translate3d(0%, 0, 0) scale3d(1.03, 1.03, 1); opacity: 1; }
+  to { transform: translate3d(32%, 0, 0) scale3d(1.03, 1.03, 1); opacity: 0.35; }
+}
+@keyframes wp-slide-up {
+  from { transform: translate3d(0, 100%, 0) scale3d(1.03, 1.03, 1); }
+  to { transform: translate3d(0, 0%, 0) scale3d(1.03, 1.03, 1); }
+}
+@keyframes wp-slide-up-prev {
+  from { transform: translate3d(0, 0%, 0) scale3d(1.03, 1.03, 1); opacity: 1; }
+  to { transform: translate3d(0, -32%, 0) scale3d(1.03, 1.03, 1); opacity: 0.35; }
+}
+@keyframes wp-slide-down {
+  from { transform: translate3d(0, -100%, 0) scale3d(1.03, 1.03, 1); }
+  to { transform: translate3d(0, 0%, 0) scale3d(1.03, 1.03, 1); }
+}
+@keyframes wp-slide-down-prev {
+  from { transform: translate3d(0, 0%, 0) scale3d(1.03, 1.03, 1); opacity: 1; }
+  to { transform: translate3d(0, 32%, 0) scale3d(1.03, 1.03, 1); opacity: 0.35; }
+}
+
+/* BlurFade: cinematic optical focus-pull dissolve using pre-blurred veils */
+@keyframes wp-blurFade-in {
+  from { opacity: 0; transform: scale3d(1.05, 1.05, 1); }
+  to { opacity: 1; transform: scale3d(1.03, 1.03, 1); }
+}
+@keyframes wp-blurFade-out {
+  from { opacity: 0; transform: scale3d(1.0, 1.0, 1); }
+  to { opacity: 1; transform: scale3d(1.03, 1.03, 1); }
+}
+@keyframes wp-blurFade-veil-in {
+  0% { opacity: 0.96; transform: scale3d(1.06, 1.06, 1); }
+  45% { opacity: 0.78; }
+  100% { opacity: 0; transform: scale3d(1.03, 1.03, 1); }
+}
+@keyframes wp-blurFade-veil-out {
+  0% { opacity: 0.96; transform: scale3d(1.0, 1.0, 1); }
+  45% { opacity: 0.78; }
+  100% { opacity: 0; transform: scale3d(1.03, 1.03, 1); }
+}
+@keyframes wp-blurFade-prev-veil {
+  0% { opacity: 0; }
+  45% { opacity: 0.92; }
+  100% { opacity: 0; }
+}
+
+/* Curtain: crisp edge-to-edge wipe matching exact semantic direction */
+@keyframes wp-curtain-left {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0 0 0 0%); }
+}
+@keyframes wp-curtain-right {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0% 0 0); }
+}
+@keyframes wp-curtain-up {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0% 0 0 0); }
+}
+@keyframes wp-curtain-down {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0% 0); }
+}
+
+/* Flip: true 3D two-stage card flip (outgoing 0 -> ±90deg, incoming ∓90deg -> 0) */
+@keyframes wp-flip-left {
+  0% { opacity: 0; transform: perspective(1400px) rotateY(90deg) scale3d(0.95, 0.95, 1); }
+  49% { opacity: 0; transform: perspective(1400px) rotateY(90deg) scale3d(0.95, 0.95, 1); }
+  50% { opacity: 1; transform: perspective(1400px) rotateY(90deg) scale3d(0.95, 0.95, 1); }
+  100% { opacity: 1; transform: perspective(1400px) rotateY(0deg) scale3d(1.03, 1.03, 1); }
+}
+@keyframes wp-flip-left-prev {
+  0% { opacity: 1; transform: perspective(1400px) rotateY(0deg) scale3d(1.03, 1.03, 1); }
+  50% { opacity: 1; transform: perspective(1400px) rotateY(-90deg) scale3d(0.95, 0.95, 1); }
+  51% { opacity: 0; transform: perspective(1400px) rotateY(-90deg) scale3d(0.95, 0.95, 1); }
+  100% { opacity: 0; transform: perspective(1400px) rotateY(-90deg) scale3d(0.95, 0.95, 1); }
+}
+@keyframes wp-flip-right {
+  0% { opacity: 0; transform: perspective(1400px) rotateY(-90deg) scale3d(0.95, 0.95, 1); }
+  49% { opacity: 0; transform: perspective(1400px) rotateY(-90deg) scale3d(0.95, 0.95, 1); }
+  50% { opacity: 1; transform: perspective(1400px) rotateY(-90deg) scale3d(0.95, 0.95, 1); }
+  100% { opacity: 1; transform: perspective(1400px) rotateY(0deg) scale3d(1.03, 1.03, 1); }
+}
+@keyframes wp-flip-right-prev {
+  0% { opacity: 1; transform: perspective(1400px) rotateY(0deg) scale3d(1.03, 1.03, 1); }
+  50% { opacity: 1; transform: perspective(1400px) rotateY(90deg) scale3d(0.95, 0.95, 1); }
+  51% { opacity: 0; transform: perspective(1400px) rotateY(90deg) scale3d(0.95, 0.95, 1); }
+  100% { opacity: 0; transform: perspective(1400px) rotateY(90deg) scale3d(0.95, 0.95, 1); }
+}
+@keyframes wp-flip-up {
+  0% { opacity: 0; transform: perspective(1400px) rotateX(-90deg) scale3d(0.95, 0.95, 1); }
+  49% { opacity: 0; transform: perspective(1400px) rotateX(-90deg) scale3d(0.95, 0.95, 1); }
+  50% { opacity: 1; transform: perspective(1400px) rotateX(-90deg) scale3d(0.95, 0.95, 1); }
+  100% { opacity: 1; transform: perspective(1400px) rotateX(0deg) scale3d(1.03, 1.03, 1); }
+}
+@keyframes wp-flip-up-prev {
+  0% { opacity: 1; transform: perspective(1400px) rotateX(0deg) scale3d(1.03, 1.03, 1); }
+  50% { opacity: 1; transform: perspective(1400px) rotateX(90deg) scale3d(0.95, 0.95, 1); }
+  51% { opacity: 0; transform: perspective(1400px) rotateX(90deg) scale3d(0.95, 0.95, 1); }
+  100% { opacity: 0; transform: perspective(1400px) rotateX(90deg) scale3d(0.95, 0.95, 1); }
+}
+@keyframes wp-flip-down {
+  0% { opacity: 0; transform: perspective(1400px) rotateX(90deg) scale3d(0.95, 0.95, 1); }
+  49% { opacity: 0; transform: perspective(1400px) rotateX(90deg) scale3d(0.95, 0.95, 1); }
+  50% { opacity: 1; transform: perspective(1400px) rotateX(90deg) scale3d(0.95, 0.95, 1); }
+  100% { opacity: 1; transform: perspective(1400px) rotateX(0deg) scale3d(1.03, 1.03, 1); }
+}
+@keyframes wp-flip-down-prev {
+  0% { opacity: 1; transform: perspective(1400px) rotateX(0deg) scale3d(1.03, 1.03, 1); }
+  50% { opacity: 1; transform: perspective(1400px) rotateX(-90deg) scale3d(0.95, 0.95, 1); }
+  51% { opacity: 0; transform: perspective(1400px) rotateX(-90deg) scale3d(0.95, 0.95, 1); }
+  100% { opacity: 0; transform: perspective(1400px) rotateX(-90deg) scale3d(0.95, 0.95, 1); }
+}
+
+/* Iris: iris-in expands new photo from center circle; iris-out shrinks previous photo on top into center point */
+@keyframes wp-iris-in {
+  from { clip-path: circle(0% at 50% 50%); }
+  to { clip-path: circle(85% at 50% 50%); }
+}
+@keyframes wp-iris-out-prev {
+  from { clip-path: circle(85% at 50% 50%); }
+  to { clip-path: circle(0% at 50% 50%); }
+}
+@keyframes wp-iris-out-bg {
+  from { transform: scale3d(1.07, 1.07, 1); }
+  to { transform: scale3d(1.03, 1.03, 1); }
+}
+
+/* Split (Cinema Doors): previous photo splits into two halves opening apart to reveal the new photo */
+@keyframes wp-split-bg {
+  from { transform: scale3d(1.08, 1.08, 1); }
+  to { transform: scale3d(1.03, 1.03, 1); }
+}
+@keyframes wp-split-h-a {
+  from { clip-path: inset(0 50% 0 0); transform: translate3d(0, 0, 0) scale3d(1.03, 1.03, 1); }
+  to { clip-path: inset(0 50% 0 0); transform: translate3d(-54%, 0, 0) scale3d(1.03, 1.03, 1); }
+}
+@keyframes wp-split-h-b {
+  from { clip-path: inset(0 0 0 50%); transform: translate3d(0, 0, 0) scale3d(1.03, 1.03, 1); }
+  to { clip-path: inset(0 0 0 50%); transform: translate3d(54%, 0, 0) scale3d(1.03, 1.03, 1); }
+}
+@keyframes wp-split-v-a {
+  from { clip-path: inset(0 0 50% 0); transform: translate3d(0, 0, 0) scale3d(1.03, 1.03, 1); }
+  to { clip-path: inset(0 0 50% 0); transform: translate3d(0, -54%, 0) scale3d(1.03, 1.03, 1); }
+}
+@keyframes wp-split-v-b {
+  from { clip-path: inset(50% 0 0 0); transform: translate3d(0, 0, 0) scale3d(1.03, 1.03, 1); }
+  to { clip-path: inset(50% 0 0 0); transform: translate3d(0, 54%, 0) scale3d(1.03, 1.03, 1); }
+}
+
+.wp-anim {
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+.wp-anim-linear {
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+.wp-anim-fade { animation-name: wp-fade-in; }
+
+.wp-anim-zoom-in { animation-name: wp-zoom-in; }
+.wp-anim-zoom-in-prev { animation-name: wp-zoom-in-prev; }
+.wp-anim-zoom-out { animation-name: wp-zoom-out; }
+.wp-anim-zoom-out-prev { animation-name: wp-zoom-out-prev; }
+
+.wp-anim-slide-left { animation-name: wp-slide-left; }
+.wp-anim-slide-left-prev { animation-name: wp-slide-left-prev; }
+.wp-anim-slide-right { animation-name: wp-slide-right; }
+.wp-anim-slide-right-prev { animation-name: wp-slide-right-prev; }
+.wp-anim-slide-up { animation-name: wp-slide-up; }
+.wp-anim-slide-up-prev { animation-name: wp-slide-up-prev; }
+.wp-anim-slide-down { animation-name: wp-slide-down; }
+.wp-anim-slide-down-prev { animation-name: wp-slide-down-prev; }
+
+.wp-anim-blurFade-in { animation-name: wp-blurFade-in; }
+.wp-anim-blurFade-out { animation-name: wp-blurFade-out; }
+.wp-anim-blurFade-veil-in { animation-name: wp-blurFade-veil-in; }
+.wp-anim-blurFade-veil-out { animation-name: wp-blurFade-veil-out; }
+.wp-anim-blurFade-prev-veil { animation-name: wp-blurFade-prev-veil; }
+
+.wp-anim-curtain-left { animation-name: wp-curtain-left; }
+.wp-anim-curtain-right { animation-name: wp-curtain-right; }
+.wp-anim-curtain-up { animation-name: wp-curtain-up; }
+.wp-anim-curtain-down { animation-name: wp-curtain-down; }
+
+.wp-anim-flip-left { animation-name: wp-flip-left; backface-visibility: hidden; }
+.wp-anim-flip-left-prev { animation-name: wp-flip-left-prev; backface-visibility: hidden; }
+.wp-anim-flip-right { animation-name: wp-flip-right; backface-visibility: hidden; }
+.wp-anim-flip-right-prev { animation-name: wp-flip-right-prev; backface-visibility: hidden; }
+.wp-anim-flip-up { animation-name: wp-flip-up; backface-visibility: hidden; }
+.wp-anim-flip-up-prev { animation-name: wp-flip-up-prev; backface-visibility: hidden; }
+.wp-anim-flip-down { animation-name: wp-flip-down; backface-visibility: hidden; }
+.wp-anim-flip-down-prev { animation-name: wp-flip-down-prev; backface-visibility: hidden; }
+
+.wp-anim-iris-in { animation-name: wp-iris-in; }
+.wp-anim-iris-out-prev { animation-name: wp-iris-out-prev; }
+.wp-anim-iris-out-bg { animation-name: wp-iris-out-bg; }
+
+.wp-anim-split-bg { animation-name: wp-split-bg; }
+.wp-anim-split-h-a { animation-name: wp-split-h-a; }
+.wp-anim-split-h-b { animation-name: wp-split-h-b; }
+.wp-anim-split-v-a { animation-name: wp-split-v-a; }
+.wp-anim-split-v-b { animation-name: wp-split-v-b; }
+
+/* Onboarding & first-run entrance transitions (GPU-composited transform + opacity) */
+@keyframes ob-step-enter {
+  from { opacity: 0; transform: translate3d(0, 10px, 0) scale3d(0.99, 0.99, 1); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+}
+
+@keyframes ob-overlay-exit {
+  from { opacity: 1; transform: scale3d(1, 1, 1); }
+  to { opacity: 0; transform: scale3d(1.03, 1.03, 1); }
+}
+
+@keyframes ob-canvas-reveal {
+  from { opacity: 0; transform: scale3d(0.985, 0.985, 1); }
+  to { opacity: 1; transform: scale3d(1, 1, 1); }
+}
+
+@keyframes ob-tooltip-enter {
+  from { opacity: 0; transform: translate3d(0, 6px, 0) scale3d(0.98, 0.98, 1); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+}
+
+.ob-step-enter {
+  animation: ob-step-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ob-overlay-exit {
+  animation: ob-overlay-exit 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ob-canvas-reveal {
+  animation: ob-canvas-reveal 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ob-tooltip-enter {
+  animation: ob-tooltip-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Respect reduced motion across all widgets, onboarding & wallpaper transitions */
+@media (prefers-reduced-motion: reduce) {
+  .odometer-track {
+    transition: none !important;
+  }
+  .widget-pulse {
+    animation: none !important;
+  }
+  .wp-anim,
+  .ob-step-enter,
+  .ob-overlay-exit,
+  .ob-canvas-reveal,
+  .ob-tooltip-enter {
+    animation: none !important;
+  }
+}

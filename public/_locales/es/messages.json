@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Eifokladka",
+    "description": "Nombre publicado de la extensión en Firefox y addons.mozilla.org."
+  },
+  "extDescription": {
+    "message": "Nueva pestaña personalizable y privada para Firefox con fondos integrados, rejilla libre, 6 idiomas y widgets en tiempo real.",
+    "description": "Descripción breve de la extensión."
+  }
+}

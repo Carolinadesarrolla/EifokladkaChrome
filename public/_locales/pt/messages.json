@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Eifokladka",
+    "description": "Nome publicado da extensão no Firefox e addons.mozilla.org."
+  },
+  "extDescription": {
+    "message": "Nova aba personalizável e privada para Firefox com papéis de parede integrados, grade livre, 6 idiomas e widgets em tempo real.",
+    "description": "Descrição curta da extensão."
+  }
+}

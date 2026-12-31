@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Eifokladka",
+    "description": "Extension name shown in Firefox and addons.mozilla.org."
+  },
+  "extDescription": {
+    "message": "Customizable offline-first new tab page for Firefox with photographic wallpapers, freeform grid layout, 6 languages, and live widgets.",
+    "description": "Extension summary description."
+  }
+}
